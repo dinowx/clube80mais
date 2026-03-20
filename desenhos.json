@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "He-Man e os Mestres do Universo",
+    "description": "As aventuras do Príncipe Adam, que se transforma no poderoso He-Man para defender Etérnia do vilão Esqueleto.",
+    "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=He-Man",
+    "category": "Ação"
+  },
+  {
+    "id": 2,
+    "title": "Thundercats",
+    "description": "Um grupo de felinos humanoides alienígenas que lutam contra o malvado Mumm-Ra no Terceiro Mundo.",
+    "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Thundercats",
+    "category": "Ação"
+  },
+  {
+    "id": 3,
+    "title": "Caverna do Dragão",
+    "description": "Seis jovens são transportados para um reino mágico e devem encontrar o caminho de volta para casa com a ajuda do Mestre dos Magos.",
+    "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Caverna+do+Dragão",
+    "category": "Aventura"
+  },
+  {
+    "id": 4,
+    "title": "Cavaleiros do Zodíaco",
+    "description": "Jovens guerreiros que juraram proteger a deusa Atena reencarnada, usando armaduras sagradas.",
+    "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Cavaleiros+do+Zodíaco",
+    "category": "Ação"
+  },
+  {
+    "id": 5,
+    "title": "Transformers (G1)",
+    "description": "A batalha épica entre os Autobots e os Decepticons, robôs alienígenas que podem se transformar em veículos.",
+    "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Transformers",
+    "category": "Ação"
+  },
+  {
+    "id": 6,
+    "title": "She-Ra: A Princesa do Poder",
+    "description": "A Princesa Adora, irmã gêmea de He-Man, lidera a Grande Rebelião contra a Horda em Etéria.",
+    "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=She-Ra",
+    "category": "Aventura"
+  },
+  {
+    "id": 8,
+    "title": "Dragon Ball Z",
+    "description": "Goku e os Guerreiros Z defendem a Terra de uma série de vilões intergalácticos incrivelmente poderosos.",
+    "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Dragon+Ball+Z",
+    "category": "Ação"
+  },
+  {
+    "id": 9,
+    "title": "Os Simpsons",
+    "description": "A vida satírica de uma família da classe trabalhadora em uma cidade americana.",
+    "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Os+Simpsons",
+    "category": "Comédia"
+  },
+  {
+    "id": 10,
+    "title": "Bob Esponja Calça Quadrada",
+    "description": "As aventuras de uma esponja do mar otimista na cidade subaquática da Fenda do Biquíni.",
+    "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Bob+Esponja",
+    "category": "Infantil"
+  },
+  {
+    "id": 11,
+    "title": "South Park",
+    "description": "As desventuras surreais de quatro meninos em uma pequena cidade do Colorado.",
+    "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=South+Park",
+    "category": "Adulto"
+  }
+]

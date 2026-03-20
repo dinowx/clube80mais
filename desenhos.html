@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desenhos - Nerdoteca Retrô</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-gray-200 font-sans">
+
+  <!-- Navbar -->
+  <header class="fixed w-full z-50 bg-gray-900/80 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold text-pink-500">Clube80mais</a>
+      <nav class="space-x-6 hidden md:block">
+        <a href="#" class="hover:text-pink-400">Artigos</a>
+        <a href="#" class="hover:text-pink-400">Vídeos</a>
+        <a href="#" class="hover:text-pink-400">HQs</a>
+        <a href="#" class="hover:text-pink-400">Games</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-24">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-blue-400 mb-10">
+        Desenhos Clássicos
+      </h1>
+
+      <!-- Filtros -->
+      <div class="flex flex-col md:flex-row gap-4 mb-10">
+        <input type="text" id="search-input" placeholder="Buscar por nome..." class="w-full md:w-1/2 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all">
+        <select id="category-filter" class="w-full md:w-1/2 bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all">
+          <option value="all">Todas as Categorias</option>
+          <option value="Ação">Ação</option>
+          <option value="Aventura">Aventura</option>
+          <option value="Infantil">Infantil</option>
+          <option value="Comédia">Comédia</option>
+          <option value="Adulto">Adulto</option>
+        </select>
+      </div>
+
+      <div id="desenhos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <!-- Cards serão inseridos aqui via JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black py-10 text-center text-gray-500 mt-20">
+    <p>© 2026 Nerdoteca - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    // Os dados dos desenhos agora estão diretamente no script para evitar problemas com o navegador ao abrir o arquivo localmente.
+    const desenhosData = [
+      {
+        "id": 1,
+        "title": "He-Man e os Mestres do Universo",
+        "description": "As aventuras do Príncipe Adam, que se transforma no poderoso He-Man para defender Etérnia do vilão Esqueleto.",
+        "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=He-Man",
+        "category": "Ação"
+      },
+      {
+        "id": 2,
+        "title": "Thundercats",
+        "description": "Um grupo de felinos humanoides alienígenas que lutam contra o malvado Mumm-Ra no Terceiro Mundo.",
+        "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Thundercats",
+        "category": "Ação"
+      },
+      {
+        "id": 3,
+        "title": "Caverna do Dragão",
+        "description": "Seis jovens são transportados para um reino mágico e devem encontrar o caminho de volta para casa com a ajuda do Mestre dos Magos.",
+        "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Caverna+do+Dragão",
+        "category": "Aventura"
+      },
+      {
+        "id": 4,
+        "title": "Cavaleiros do Zodíaco",
+        "description": "Jovens guerreiros que juraram proteger a deusa Atena reencarnada, usando armaduras sagradas.",
+        "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Cavaleiros+do+Zodíaco",
+        "category": "Ação"
+      },
+      {
+        "id": 5,
+        "title": "Transformers (G1)",
+        "description": "A batalha épica entre os Autobots e os Decepticons, robôs alienígenas que podem se transformar em veículos.",
+        "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Transformers",
+        "category": "Ação"
+      },
+      {
+        "id": 6,
+        "title": "She-Ra: A Princesa do Poder",
+        "description": "A Princesa Adora, irmã gêmea de He-Man, lidera a Grande Rebelião contra a Horda em Etéria.",
+        "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=She-Ra",
+        "category": "Aventura"
+      },
+      {
+        "id": 8,
+        "title": "Dragon Ball Z",
+        "description": "Goku e os Guerreiros Z defendem a Terra de uma série de vilões intergalácticos incrivelmente poderosos.",
+        "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Dragon+Ball+Z",
+        "category": "Ação"
+      },
+      {
+        "id": 9,
+        "title": "Os Simpsons",
+        "description": "A vida satírica de uma família da classe trabalhadora em uma cidade americana.",
+        "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Os+Simpsons",
+        "category": "Comédia"
+      },
+      {
+        "id": 10,
+        "title": "Bob Esponja Calça Quadrada",
+        "description": "As aventuras de uma esponja do mar otimista na cidade subaquática da Fenda do Biquíni.",
+        "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Bob+Esponja",
+        "category": "Infantil"
+      },
+      {
+        "id": 11,
+        "title": "South Park",
+        "description": "As desventuras surreais de quatro meninos em uma pequena cidade do Colorado.",
+        "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=South+Park",
+        "category": "Adulto"
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('desenhos-grid');
+      const searchInput = document.getElementById('search-input');
+      const categoryFilter = document.getElementById('category-filter');
+
+      function renderDesenhos(desenhos) {
+        grid.innerHTML = ''; // Limpa o grid antes de renderizar
+
+        if (!desenhos || desenhos.length === 0) {
+          grid.innerHTML = '<p class="text-gray-400 col-span-full text-center">Nenhum desenho encontrado com os filtros aplicados.</p>';
+          return;
+        }
+
+        desenhos.forEach(desenho => {
+          const cardHTML = `
+            <div class="bg-gray-900 rounded-2xl overflow-hidden flex flex-col group hover:scale-105 transition-transform duration-300">
+              <div class="relative">
+                <img src="${desenho.image}" alt="Imagem de ${desenho.title}" class="w-full h-48 object-cover">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+              </div>
+              <div class="p-6 flex flex-col flex-grow">
+                <h3 class="text-xl font-bold text-pink-400 mb-2">${desenho.title}</h3>
+                <p class="text-gray-400 text-sm flex-grow">${desenho.description}</p>
+                <a href="desenho-detalhe.html?id=${desenho.id}" class="mt-4 self-start text-pink-500 hover:text-pink-400 font-semibold text-sm">Saiba mais &rarr;</a>
+              </div>
+            </div>
+          `;
+          grid.insertAdjacentHTML('beforeend', cardHTML);
+        });
+      }
+
+      function applyFilters() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const selectedCategory = categoryFilter.value;
+
+        const filteredDesenhos = desenhosData.filter(desenho => {
+          const titleMatch = desenho.title.toLowerCase().includes(searchTerm);
+          const categoryMatch = selectedCategory === 'all' || desenho.category === selectedCategory;
+          return titleMatch && categoryMatch;
+        });
+
+        renderDesenhos(filteredDesenhos);
+      }
+
+      // Adiciona os event listeners para os filtros
+      searchInput.addEventListener('input', applyFilters);
+      categoryFilter.addEventListener('change', applyFilters);
+
+      // Renderização inicial
+      renderDesenhos(desenhosData);
+    });
+  </script>
+
+</body>
+</html>

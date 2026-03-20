@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Desenho - Nerdoteca Retrô</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-gray-200 font-sans">
+
+  <!-- Navbar -->
+  <header class="fixed w-full z-50 bg-gray-900/80 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold text-pink-500">Clube80mais</a>
+      <nav class="space-x-6 hidden md:block">
+        <a href="#" class="hover:text-pink-400">Artigos</a>
+        <a href="#" class="hover:text-pink-400">Vídeos</a>
+        <a href="#" class="hover:text-pink-400">HQs</a>
+        <a href="#" class="hover:text-pink-400">Games</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-24">
+    <section id="detalhe-content" class="max-w-4xl mx-auto px-6 py-12">
+      <!-- Conteúdo será populado pelo JavaScript -->
+      <div class="text-center">
+        <p class="text-gray-400">Carregando detalhes do desenho...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black py-10 text-center text-gray-500 mt-20">
+    <p>© 2026 Nerdoteca - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    // Os mesmos dados da página de listagem são incluídos aqui para encontrar o desenho correto.
+    const desenhosData = [
+      { "id": 1, "title": "He-Man e os Mestres do Universo", "description": "As aventuras do Príncipe Adam, que se transforma no poderoso He-Man para defender Etérnia do vilão Esqueleto.", "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=He-Man", "category": "Ação" },
+      { "id": 2, "title": "Thundercats", "description": "Um grupo de felinos humanoides alienígenas que lutam contra o malvado Mumm-Ra no Terceiro Mundo.", "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Thundercats", "category": "Ação" },
+      { "id": 3, "title": "Caverna do Dragão", "description": "Seis jovens são transportados para um reino mágico e devem encontrar o caminho de volta para casa com a ajuda do Mestre dos Magos.", "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Caverna+do+Dragão", "category": "Aventura" },
+      { "id": 4, "title": "Cavaleiros do Zodíaco", "description": "Jovens guerreiros que juraram proteger a deusa Atena reencarnada, usando armaduras sagradas.", "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Cavaleiros+do+Zodíaco", "category": "Ação" },
+      { "id": 5, "title": "Transformers (G1)", "description": "A batalha épica entre os Autobots e os Decepticons, robôs alienígenas que podem se transformar em veículos.", "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Transformers", "category": "Ação" },
+      { "id": 6, "title": "She-Ra: A Princesa do Poder", "description": "A Princesa Adora, irmã gêmea de He-Man, lidera a Grande Rebelião contra a Horda em Etéria.", "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=She-Ra", "category": "Aventura" },
+      { "id": 8, "title": "Dragon Ball Z", "description": "Goku e os Guerreiros Z defendem a Terra de uma série de vilões intergalácticos incrivelmente poderosos.", "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Dragon+Ball+Z", "category": "Ação" },
+      { "id": 9, "title": "Os Simpsons", "description": "A vida satírica de uma família da classe trabalhadora em uma cidade americana.", "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Os+Simpsons", "category": "Comédia" },
+      { "id": 10, "title": "Bob Esponja Calça Quadrada", "description": "As aventuras de uma esponja do mar otimista na cidade subaquática da Fenda do Biquíni.", "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=Bob+Esponja", "category": "Infantil" },
+      { "id": 11, "title": "South Park", "description": "As desventuras surreais de quatro meninos em uma pequena cidade do Colorado.", "image": "https://via.placeholder.com/400x250/1E293B/FFFFFF?text=South+Park", "category": "Adulto" }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const content = document.getElementById('detalhe-content');
+      const params = new URLSearchParams(window.location.search);
+      const desenhoId = parseInt(params.get('id'));
+
+      if (!desenhoId) {
+        content.innerHTML = '<h1 class="text-2xl font-bold text-red-500 text-center">ID do desenho não encontrado na URL.</h1>';
+        return;
+      }
+
+      const desenho = desenhosData.find(d => d.id === desenhoId);
+
+      if (!desenho) {
+        content.innerHTML = '<h1 class="text-2xl font-bold text-red-500 text-center">Desenho não encontrado.</h1>';
+        return;
+      }
+
+      // Atualiza o título da página
+      document.title = `${desenho.title} - Nerdoteca Retrô`;
+
+      const detalheHTML = `
+        <a href="desenhos.html" class="text-pink-400 hover:text-pink-300 mb-8 inline-block">&larr; Voltar para a lista</a>
+        <img src="${desenho.image.replace('400x250', '800x400')}" alt="Imagem de ${desenho.title}" class="w-full h-64 md:h-96 object-cover rounded-2xl mb-8 shadow-lg shadow-pink-500/20">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-blue-400 mb-4">
+          ${desenho.title}
+        </h1>
+        <div class="bg-gray-900/50 rounded-lg p-2 px-4 mb-6 inline-block border border-gray-700">
+            <span class="font-semibold text-gray-300">Categoria:</span>
+            <span class="text-pink-400 ml-2">${desenho.category}</span>
+        </div>
+        <div class="text-lg text-gray-300 space-y-4">
+            <p>${desenho.description}</p>
+            <p>Aqui viria um texto mais detalhado sobre a história, personagens, curiosidades e impacto cultural de <strong>${desenho.title}</strong>. Este conteúdo pode ser expandido no futuro para criar uma verdadeira enciclopédia sobre o desenho.</p>
+        </div>
+
+        <!-- Seção de Avaliações -->
+        <hr class="border-gray-700 my-10">
+
+        <div>
+            <h2 class="text-3xl font-bold mb-6 text-blue-400">Avaliações e Comentários</h2>
+
+            <!-- Formulário de Avaliação -->
+            <form id="review-form" class="bg-gray-900 p-6 rounded-xl border border-gray-800 mb-8">
+                <h3 class="text-xl font-semibold mb-4">Deixe sua avaliação</h3>
+                <div class="mb-4">
+                    <label class="block text-gray-400 mb-2">Nota:</label>
+                    <div id="star-rating" class="flex items-center text-2xl text-gray-600 cursor-pointer">
+                        <span data-value="1" class="star hover:text-yellow-400 transition-colors">★</span>
+                        <span data-value="2" class="star hover:text-yellow-400 transition-colors">★</span>
+                        <span data-value="3" class="star hover:text-yellow-400 transition-colors">★</span>
+                        <span data-value="4" class="star hover:text-yellow-400 transition-colors">★</span>
+                        <span data-value="5" class="star hover:text-yellow-400 transition-colors">★</span>
+                    </div>
+                    <input type="hidden" id="rating-value" name="rating" value="0">
+                </div>
+                <div class="mb-4">
+                    <label for="nickname-input" class="block text-gray-400 mb-2">Apelido de infância:</label>
+                    <input type="text" id="nickname-input" placeholder="Como você era chamado?" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all" required>
+                </div>
+                <div class="mb-4">
+                    <label for="comment-text" class="block text-gray-400 mb-2">Comentário:</label>
+                    <textarea id="comment-text" rows="4" placeholder="O que você achou deste desenho?" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-gray-200 focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all"></textarea>
+                </div>
+                <button type="submit" class="px-6 py-2 bg-pink-500 hover:bg-pink-600 rounded-lg text-white font-semibold transition">
+                    Enviar Comentário
+                </button>
+            </form>
+
+            <!-- Lista de Comentários -->
+            <div id="reviews-list" class="space-y-6">
+                <!-- Comentários serão inseridos aqui via JavaScript -->
+            </div>
+        </div>
+      `;
+
+      content.innerHTML = detalheHTML;
+
+      // --- LÓGICA PARA AVALIAÇÕES E COMENTÁRIOS ---
+
+      const reviewForm = document.getElementById('review-form');
+      const reviewsList = document.getElementById('reviews-list');
+      const starRatingContainer = document.getElementById('star-rating');
+      const ratingValueInput = document.getElementById('rating-value');
+      const stars = starRatingContainer.querySelectorAll('.star');
+
+      let currentRating = 0;
+
+      // Interação com as estrelas
+      stars.forEach(star => {
+        star.addEventListener('mouseover', () => highlightStars(parseInt(star.dataset.value)));
+        star.addEventListener('mouseout', () => highlightStars(currentRating));
+        star.addEventListener('click', () => {
+          currentRating = parseInt(star.dataset.value);
+          ratingValueInput.value = currentRating;
+          highlightStars(currentRating);
+        });
+      });
+
+      function highlightStars(rating) {
+        stars.forEach(star => {
+          star.classList.toggle('text-yellow-400', parseInt(star.dataset.value) <= rating);
+          star.classList.toggle('text-gray-600', parseInt(star.dataset.value) > rating);
+        });
+      }
+
+      // Funções de LocalStorage
+      const loadReviews = (id) => JSON.parse(localStorage.getItem(`reviews_${id}`) || '[]');
+      const saveReviews = (id, reviews) => localStorage.setItem(`reviews_${id}`, JSON.stringify(reviews));
+
+      // Renderizar a lista de reviews
+      function renderReviews(reviews) {
+        reviewsList.innerHTML = reviews.length === 0
+          ? '<p class="text-gray-500">Ainda não há avaliações. Seja o primeiro a comentar!</p>'
+          : reviews.map(review => `
+              <div class="bg-gray-900 p-4 rounded-lg border border-gray-800">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-semibold text-pink-400">${review.nickname}</span>
+                    <div class="text-yellow-400 text-lg">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
+                </div>
+                <p class="text-gray-300">${review.comment}</p>
+                <p class="text-xs text-gray-500 mt-2 text-right">Em: ${new Date(review.date).toLocaleDateString('pt-BR')}</p>
+              </div>
+            `).join('');
+      }
+
+      // Lidar com o envio do formulário
+      reviewForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nickname = document.getElementById('nickname-input').value;
+        const commentText = document.getElementById('comment-text').value;
+
+        if (!nickname.trim() || currentRating === 0 || !commentText.trim()) {
+          alert('Por favor, preencha o apelido, a nota e o comentário.');
+          return;
+        }
+
+        const newReview = { nickname: nickname, rating: currentRating, comment: commentText, date: new Date().toISOString() };
+        const reviews = loadReviews(desenhoId);
+        reviews.unshift(newReview);
+        saveReviews(desenhoId, reviews);
+        renderReviews(reviews);
+        reviewForm.reset();
+        currentRating = 0;
+        highlightStars(0);
+      });
+
+      // Carregamento inicial dos reviews
+      renderReviews(loadReviews(desenhoId));
+    });
+  </script>
+
+</body>
+</html>

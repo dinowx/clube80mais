@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nerdoteca Retrô</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-gray-200 font-sans">
+
+  <!-- Navbar -->
+  <header class="fixed w-full z-50 bg-gray-900/80 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold text-pink-500">Clube80mais</a>
+      <nav class="space-x-6 hidden md:block">
+        <a href="#" class="hover:text-pink-400">Artigos</a>
+        <a href="#" class="hover:text-pink-400">Vídeos</a>
+        <a href="#" class="hover:text-pink-400">HQs</a>
+        <a href="#" class="hover:text-pink-400">Games</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="h-screen flex items-center justify-center text-center bg-gradient-to-br from-purple-900 via-black to-blue-900">
+    <div class="px-6">
+      <h1 class="text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-blue-400">
+        Reviva os anos 80 & 90
+      </h1>
+      <p class="mt-6 text-lg text-gray-300 max-w-xl mx-auto">
+        Uma enciclopédia nerd com tudo sobre desenhos, games, filmes e cultura retrô.
+      </p>
+      <button class="mt-8 px-6 py-3 bg-pink-500 hover:bg-pink-600 rounded-full text-white font-semibold transition">
+        Explorar agora
+      </button>
+    </div>
+  </section>
+
+  <!-- Categorias -->
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <h3 class="text-3xl font-bold mb-10">Categorias</h3>
+    <div class="grid md:grid-cols-4 gap-6">
+      <a href="desenhos.html" class="block bg-gray-900 p-6 rounded-2xl hover:scale-105 transition">
+        <div>
+          <h4 class="text-xl font-bold text-pink-400">Desenhos</h4>
+          <p class="mt-2 text-gray-400">Clássicos como He-Man, Thundercats e mais.</p>
+        </div>
+      </a>
+      <div class="bg-gray-900 p-6 rounded-2xl hover:scale-105 transition">
+        <h4 class="text-xl font-bold text-blue-400">Games</h4>
+        <p class="mt-2 text-gray-400">Do Atari ao PlayStation 1.</p>
+      </div>
+      <div class="bg-gray-900 p-6 rounded-2xl hover:scale-105 transition">
+        <h4 class="text-xl font-bold text-purple-400">Filmes</h4>
+        <p class="mt-2 text-gray-400">Blockbusters que marcaram época.</p>
+      </div>
+      <div class="bg-gray-900 p-6 rounded-2xl hover:scale-105 transition">
+        <h4 class="text-xl font-bold text-yellow-400">HQs</h4>
+        <p class="mt-2 text-gray-400">Quadrinhos clássicos e raridades.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Artigos -->
+  <section class="bg-gray-900 py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-3xl font-bold mb-10">Artigos em destaque</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-gray-800 rounded-2xl overflow-hidden">
+          <img src="https://via.placeholder.com/400x200" class="w-full">
+          <div class="p-4">
+            <h4 class="font-bold">A história do Super Nintendo</h4>
+            <p class="text-sm text-gray-400 mt-2">O console que marcou uma geração.</p>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-2xl overflow-hidden">
+          <img src="https://via.placeholder.com/400x200" class="w-full">
+          <div class="p-4">
+            <h4 class="font-bold">Cavaleiros do Zodíaco</h4>
+            <p class="text-sm text-gray-400 mt-2">O fenômeno dos anos 90.</p>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-2xl overflow-hidden">
+          <img src="https://via.placeholder.com/400x200" class="w-full">
+          <div class="p-4">
+            <h4 class="font-bold">Street Fighter II</h4>
+            <p class="text-sm text-gray-400 mt-2">O game que definiu o gênero.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vídeos -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <h3 class="text-3xl font-bold mb-10">Vídeos retrô</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+        <iframe class="w-full h-64 rounded-xl" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        <iframe class="w-full h-64 rounded-xl" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black py-10 text-center text-gray-500">
+    <p>© 2026 Nerdoteca - Todos os direitos reservados</p>
+  </footer>
+
+</body>
+</html>
